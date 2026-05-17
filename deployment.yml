@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: samplepythonapp
+  labels:
+    app: samplepythonapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: samplepythonapp
+  template:
+    metadata:
+      labels:
+        app: samplepythonapp
+    spec:
+      containers:
+      - name: pythonapp
+        image: sahithipara/image1:S2  
+        volumeMounts:
+          - name: db-connection
+            mountPath: /opt
+        ports:
+        - containerPort: 8000
+      volumes:
+        - name: db-connection
+          secret:
+            secretName : db-secret
+
